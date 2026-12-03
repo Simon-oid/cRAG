@@ -1,7 +1,7 @@
 # Roadmap
 
 cRAG is **feature-complete** for its target — a personal / single-tenant
-RAG engine driven by an LLM agent. The current release is **v0.2.0**. This document records what shipped, what is
+RAG engine driven by an LLM agent. The current release is **v0.3.0**. This document records what shipped, what is
 deliberately deferred, and the principle that governs both.
 
 ## Guiding principle: measure before you keep
@@ -24,6 +24,16 @@ roadmap:
    (NFCorpus, 0.3746 → 0.3284). The infrastructure stays available but off by
    default. The live levers are generation/reasoning and the agent-side
    abstention contract, not new retrieval machinery.
+
+## Shipped (v0.3.0)
+
+- **HTML input** (`--ext html`), converted in-process with no new dependency.
+- **Exact cosine search 8–9× faster**, level with FAISS `IndexFlatIP` at
+  100k × 1024, through an in-memory vector cache and a fixed-order 8-lane
+  dot product.
+- **Configurable FTS5 tokenizer** (`CRAG_FTS_TOKENIZER`), with a light
+  Italian stemmer; each choice measured on a paired benchmark.
+- **CLI tests end to end** (`make test-cli`) and a coverage floor of 80%.
 
 ## Shipped (v0.2.0)
 

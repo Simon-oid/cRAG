@@ -229,7 +229,7 @@ class CliTest(unittest.TestCase):
     def test_unknown_command_and_no_arguments_print_usage(self):
         self.assertIn("usage", self.crag(ok=False).stderr)
         self.assertNotEqual(self.crag("frobnicate", ok=False).returncode, 0)
-        self.assertIn("0.2.0", self.crag("--version").stdout + self.crag("--version").stderr)
+        self.assertIn("0.3.0", self.crag("--version").stdout + self.crag("--version").stderr)
 
     def test_html_is_indexed_as_text(self):
         (self.corpus / "page.html").write_text(
